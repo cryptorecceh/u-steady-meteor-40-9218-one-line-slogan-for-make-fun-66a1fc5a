@@ -56,6 +56,12 @@ def write_entry(out_dir):
 def check():
     """Print counts and validity; exit code 0 when valid, 1 otherwise."""
     issues = problems(LINE)
+    here = os.path.dirname(os.path.abspath(__file__))
+    sentence_path = os.path.join(here, "sentence.txt")
+    if os.path.exists(sentence_path):
+        with open(sentence_path, "rb") as handle:
+            if handle.read() != (LINE + "\n").encode("utf-8"):
+                issues.append("sentence.txt differs from LINE")
     print(f"chars: {char_count(LINE)}")
     print(f"words: {word_count(LINE)}")
     print(f"line: {LINE}")
